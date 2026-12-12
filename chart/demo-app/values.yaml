@@ -3,7 +3,7 @@
 #  on change seulement ces valeurs (ou on les surcharge par environnement).
 # =====================================================================
 
-replicaCount: 2
+replicaCount: 3
 
 image:
   repository: demo-app
