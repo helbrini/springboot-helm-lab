@@ -1,0 +1,7 @@
+Application {{ include "demo-app.fullname" . }} déployée (révision {{ .Release.Revision }}).
+
+Pour la tester :
+  kubectl port-forward svc/{{ include "demo-app.fullname" . }} 8080:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+puis, dans un autre terminal :
+  curl http://localhost:8080/api/info
+  curl http://localhost:8080/actuator/health

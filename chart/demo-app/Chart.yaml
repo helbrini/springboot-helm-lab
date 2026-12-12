@@ -1,0 +1,8 @@
+apiVersion: v2
+name: demo-app
+description: Chart Helm de démonstration pour une application Spring Boot
+type: application
+# Version du CHART (le "paquet" Helm)
+version: 0.1.0
+# Version de l'APPLICATION (sert aussi de tag d'image par défaut)
+appVersion: "1.0.2"

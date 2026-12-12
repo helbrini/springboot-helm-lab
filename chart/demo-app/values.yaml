@@ -1,0 +1,55 @@
+# =====================================================================
+#  values.yaml : les VALEURS du chart. On ne touche pas aux templates,
+#  on change seulement ces valeurs (ou on les surcharge par environnement).
+# =====================================================================
+
+replicaCount: 2
+
+image:
+  repository: demo-app
+  # Vide = on prend appVersion du Chart.yaml
+  tag: ""
+  # IfNotPresent : indispensable avec kind (l'image est chargée localement, pas de registry)
+  pullPolicy: IfNotPresent
+
+# Configuration NON sensible -> ConfigMap
+config:
+  message: "Bonjour depuis Kubernetes (environnement dev)"
+
+# Données SENSIBLES -> Secret Kubernetes
+secret:
+  # true : le chart crée le Secret à partir de secret.apiKey
+  # false : on utilise un Secret déjà existant, nommé secret.existingName
+  create: true
+  existingName: ""
+  # NE JAMAIS écrire la vraie valeur ici (ce fichier va dans Git) !
+  # On la passe à l'installation : --set secret.apiKey=xxxx
+  # (en entreprise : Vault / External Secrets)
+  apiKey: ""
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Ressources : "requests" = réservé, "limits" = maximum autorisé
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 512Mi
+
+# Sondes (chemins fournis par Spring Boot Actuator)
+probes:
+  startup:
+    path: /actuator/health/liveness
+    periodSeconds: 5
+    failureThreshold: 30      # laisse jusqu'à 150 s pour démarrer
+  liveness:
+    path: /actuator/health/liveness
+    periodSeconds: 10
+    failureThreshold: 3
+  readiness:
+    path: /actuator/health/readiness
+    periodSeconds: 5
+    failureThreshold: 3
