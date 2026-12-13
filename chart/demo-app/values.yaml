@@ -8,7 +8,7 @@ replicaCount: 3
 image:
   repository: demo-app
   # Vide = on prend appVersion du Chart.yaml
-  tag: "9.9.9"
+  tag: ""
   # IfNotPresent : indispensable avec kind (l'image est chargée localement, pas de registry)
   pullPolicy: IfNotPresent
 
